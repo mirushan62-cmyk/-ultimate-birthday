@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#11152e">
+
+<title>Naima's World | A Birthday Surprise</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+ --pink:#ff9dc9;
+ --blue:#9bd7ff;
+ --lavender:#c8b6ff;
+ --white:#fff9ff;
+ --dark:#11152e;
+}
+
+* {
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+}
+
+html {scroll-behavior:smooth}
+
+body {
+ background:var(--dark);
+ color:white;
+ font-family:'DM Sans',sans-serif;
+ overflow-x:hidden;
+}
+
+button {
+ font-family:inherit;
+ cursor:pointer;
+ border:none;
+}
+
+#stars {
+ position:fixed;
+ inset:0;
+ z-index:0;
+ pointer-events:none;
+}
+
+.star {
+ position:absolute;
+ background:white;
+ border-radius:50%;
+ animation:twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle {
+ from {opacity:.15;transform:scale(.6)}
+ to {opacity:1;transform:scale(1.5)}
+}
+
+.screen {
+ min-height:100vh;
+ display:none;
+ position:relative;
+ z-index:2;
+ padding:85px 20px 65px;
+ text-align:center;
+ align-items:center;
+ justify-content:center;
+ flex-direction:column;
+ overflow:hidden;
+}
+
+.screen.active {display:flex}
+
+h1,h2,h3 {
+ font-family:'Cormorant Garamond',serif;
+}
+
+h1 {
+ font-size:clamp(45px,12vw,85px);
+ line-height:1.05;
+ background:linear-gradient(90deg,#fff,#ffacd3,#a8dfff,#fff);
+ background-size:200%;
+ -webkit-background-clip:text;
+ background-clip:text;
+ color:transparent;
+ animation:shine 5s infinite linear;
+}
+
+@keyframes shine {
+ to {background-position:200% center}
+}
+
+h2 {
+ font-size:clamp(32px,8vw,50px);
+ color:#ffb4d8;
+ margin-bottom:18px;
+}
+
+h3 {
+ font-size:27px;
+ color:#b9dcff;
+ margin-bottom:12px;
+}
+
+p {
+ line-height:1.85;
+ color:#e2e3f5;
+ font-size:16px;
+}
+
+.subtitle {
+ max-width:600px;
+ margin:20px auto;
+}
+
+.eyebrow {
+ letter-spacing:5px;
+ font-size:11px;
+ color:#b6c9ff;
+ margin-bottom:22px;
+}
+
+.main-btn {
+ padding:16px 29px;
+ border-radius:50px;
+ background:linear-gradient(100deg,#ff9bc9,#a6d8ff);
+ color:#27213e;
+ font-weight:700;
+ margin:12px;
+ box-shadow:0 0 35px #ed9bc955;
+ transition:.3s;
+}
+
+.main-btn:active {transform:scale(.94)}
+
+.secondary-btn {
+ background:#ffffff12;
+ color:white;
+ border:1px solid #ffffff45;
+ padding:13px 23px;
+ border-radius:40px;
+ margin:8px;
+}
+
+.glass {
+ width:min(100%,600px);
+ background:linear-gradient(135deg,#ffffff16,#ffffff06);
+ border:1px solid #ffffff25;
+ border-radius:25px;
+ padding:28px 22px;
+ backdrop-filter:blur(15px);
+ box-shadow:0 15px 60px #0004;
+ margin:15px auto;
+}
+
+.tag {
+ display:inline-block;
+ padding:8px 15px;
+ border:1px solid #ffffff35;
+ border-radius:30px;
+ color:#d9d7ff;
+ font-size:12px;
+ margin:5px;
+}
+
+.topbar {
+ position:fixed;
+ top:0;
+ left:0;
+ width:100%;
+ z-index:100;
+ padding:14px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ background:#11152eaa;
+ backdrop-filter:blur(15px);
+}
+
+.brand {
+ font-family:'Cormorant Garamond',serif;
+ font-size:22px;
+ color:#ffb7d9;
+}
+
+.top-actions button {
+ background:#ffffff16;
+ color:white;
+ padding:9px 12px;
+ border-radius:30px;
+ margin-left:5px;
+}
+
+.progress {
+ position:fixed;
+ top:55px;
+ left:0;
+ width:100%;
+ height:3px;
+ z-index:101;
+}
+
+.progress div {
+ width:0%;
+ height:100%;
+ background:linear-gradient(90deg,#ff9bc9,#9bd7ff);
+ transition:width .5s;
+}
+
+.orb {
+ position:absolute;
+ width:220px;
+ height:220px;
+ border-radius:50%;
+ background:#d59aff20;
+ filter:blur(45px);
+ animation:float 8s infinite alternate;
+ pointer-events:none;
+}
+
+.orb.one {top:5%;left:-100px}
+.orb.two {bottom:5%;right:-100px;background:#80d5ff25}
+
+@keyframes float {
+ to {transform:translate(45px,35px) scale(1.2)}
+}
+
+.hero-symbol {
+ font-size:75px;
+ margin-bottom:20px;
+ animation:floatSymbol 4s infinite ease-in-out;
+}
+
+@keyframes floatSymbol {
+ 50% {transform:translateY(-18px) rotate(5deg)}
+}
+
+.grid {
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:13px;
+ width:min(100%,650px);
+ margin:25px auto;
+}
+
+.tile {
+ background:linear-gradient(145deg,#ffffff1d,#ffffff08);
+ border:1px solid #ffffff25;
+ border-radius:22px;
+ padding:23px 10px;
+ min-height:145px;
+ transition:.3s;
+ cursor:pointer;
+}
+
+.tile:active {transform:scale(.95)}
+
+.tile span {
+ font-size:39px;
+ display:block;
+ margin-bottom:12px;
+}
+
+.tile strong {
+ color:#fff;
+ font-size:14px;
+}
+
+.tile small {
+ display:block;
+ color:#c7c9e5;
+ margin-top:8px;
+ font-size:11px;
+}
+
+.gift {
+ font-size:65px;
+ background:#ffffff0c;
+ border:1px solid #ffffff30;
+ border-radius:22px;
+ padding:18px 5px;
+ transition:.4s;
+}
+
+.gift.opened {
+ filter:grayscale(.6);
+ opacity:.6;
+}
+
+.message {
+ color:#ffe0f0;
+ font-family:'Cormorant Garamond',serif;
+ font-size:23px;
+ line-height:1.6;
+ margin-top:15px;
+}
+
+.envelope {
+ font-size:100px;
+ cursor:pointer;
+ transition:.5s;
+}
+
+.envelope:active {transform:scale(1.2)}
+
+.flower {
+ font-size:55px;
+ display:inline-block;
+ margin:13px;
+ cursor:pointer;
+ transition:.4s;
+}
+
+.flower:active {transform:scale(1.4) rotate(20deg)}
+
+.game-area {
+ width:min(100%,500px);
+ min-height:250px;
+ border:1px solid #ffffff30;
+ border-radius:25px;
+ background:#ffffff0b;
+ position:relative;
+ overflow:hidden;
+ margin:20px auto;
+}
+
+.game-heart {
+ position:absolute;
+ font-size:35px;
+ cursor:pointer;
+ animation:heartMove 4s linear forwards;
+}
+
+@keyframes heartMove {
+ from {transform:translateY(260px)}
+ to {transform:translateY(-60px)}
+}
+
+#confetti {
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ z-index:200;
+}
+
+.confetti-piece {
+ position:absolute;
+ top:-20px;
+ font-size:22px;
+ animation:fall 4s linear forwards;
+}
+
+@keyframes fall {
+ to {transform:translateY(110vh) rotate(720deg);opacity:0}
+}
+
+.cake {
+ font-size:115px;
+ animation:bounce 2s infinite;
+}
+
+@keyframes bounce {
+ 50% {transform:translateY(-12px)}
+}
+
+.letter {
+ text-align:left;
+ line-height:2;
+ font-family:'Cormorant Garamond',serif;
+ font-size:21px;
+ color:#fff0f7;
+}
+
+footer {
+ padding:35px 15px;
+ text-align:center;
+ color:#bfc4e5;
+ font-size:12px;
+}
+
+@media(max-width:400px) {
+ .grid {gap:9px}
+ .tile {padding:17px 5px}
+ .tile span {font-size:33px}
+}
+</style>
+</head>
+
+<body>
+
+<div id="stars"></div>
+<div id="confetti"></div>
+
+<div class="topbar">
+ <div class="brand">Naima's World ♡</div>
+ <div class="top-actions">
+  <button onclick="toggleMusic()" id="musicButton">♫ OFF</button>
+  <button onclick="go('home')">⌂</button>
+ </div>
+</div>
+
+<div class="progress"><div id="progressBar"></div></div>
+
+<audio id="music" loop></audio>
+
+<!-- WELCOME -->
+
+<section class="screen active" id="welcome">
+ <div class="orb one"></div>
+ <div class="orb two"></div>
+
+ <div class="hero-symbol">🦋</div>
+ <div class="eyebrow">A SPECIAL LITTLE UNIVERSE</div>
+
+ <h1>Hey, Naima!</h1>
+
+ <p class="subtitle">
+ Some days deserve more than ordinary wishes.
+ Today, a little world has been created especially to celebrate you.
+ </p>
+
+ <div class="tag">23 DECEMBER 2026</div>
+
+ <button class="main-btn" onclick="go('home')">
+ ENTER YOUR WORLD ✨
+ </button>
+
+ <p style="font-size:12px;margin-top:35px">
+ Created with love by Miru ♡
+ </p>
+</section>
+
+<!-- HOME -->
+
+<section class="screen" id="home">
+
+ <div class="eyebrow">WELCOME TO YOUR UNIVERSE</div>
+ <h1>Happy Birthday<br>Naima!</h1>
+
+ <p class="subtitle">
+ A little adventure. A few surprises.
+ And lots of birthday wishes.
+ </p>
+
+ <div class="hero-symbol">🎀</div>
+
+ <h3>Choose your destination</h3>
+
+ <div class="grid">
+
+  <div class="tile" onclick="go('garden')">
+   <span>🌸</span>
+   <strong>Blossom Garden</strong>
+   <small>Discover wishes</small>
+  </div>
+
+  <div class="tile" onclick="go('gifts')">
+   <span>🎁</span>
+   <strong>Mystery Palace</strong>
+   <small>Open seven gifts</small>
+  </div>
+
+  <div class="tile" onclick="go('letters')">
+   <span>💌</span>
+   <strong>Letter Library</strong>
+   <small>A special message</small>
+  </div>
+
+  <div class="tile" onclick="go('games')">
+   <span>🎮</span>
+   <strong>Fun Zone</strong>
+   <small>Play little games</small>
+  </div>
+
+  <div class="tile" onclick="go('dreams')">
+   <span>🌙</span>
+   <strong>Dreamland</strong>
+   <small>Beautiful wishes</small>
+  </div>
+
+  <div class="tile" onclick="go('cake')">
+   <span>🎂</span>
+   <strong>Celebration Hall</strong>
+   <small>Make a birthday wish</small>
+  </div>
+
+  <div class="tile" onclick="go('treasure')">
+   <span>💎</span>
+   <strong>Secret Treasure</strong>
+   <small>Unlock a surprise</small>
+  </div>
+
+  <div class="tile" onclick="go('final')">
+   <span>✨</span>
+   <strong>Grand Finale</strong>
+   <small>The last surprise</small>
+  </div>
+
+ </div>
+
+ <div class="tag" id="achievement">0 / 7 GIFTS DISCOVERED</div>
+</section>
+
+<!-- GARDEN -->
+
+<section class="screen" id="garden">
+
+ <div class="eyebrow">A GARDEN FULL OF GOOD WISHES</div>
+ <h2>Blossom Garden 🌸</h2>
+
+ <p>Touch each flower to discover a little wish.</p>
+
+ <div class="glass">
+  <div>
+   <span class="flower" onclick="flower(0)">🌷</span>
+   <span class="flower" onclick="flower(1)">🌸</span>
+   <span class="flower" onclick="flower(2)">🌼</span>
+  </div>
+
+  <div>
+   <span class="flower" onclick="flower(3)">🌺</span>
+   <span class="flower" onclick="flower(4)">🌻</span>
+   <span class="flower" onclick="flower(5)">🪻</span>
+  </div>
+
+  <p id="flowerMessage" class="message">
+   A little garden is waiting for you.
+  </p>
+ </div>
+
+ <button class="secondary-btn" onclick="go('home')">← Back to world</button>
+</section>
+
+<!-- GIFTS -->
+
+<section class="screen" id="gifts">
+
+ <div class="eyebrow">SEVEN LITTLE SURPRISES</div>
+ <h2>The Mystery Palace 🎁</h2>
+
+ <p>Choose a gift. Every box holds something special.</p>
+
+ <div class="grid" id="giftGrid"></div>
+
+ <div class="glass">
+  <p id="giftMessage" class="message">
+   Which gift will you open first?
+  </p>
+ </div>
+
+ <button class="secondary-btn" onclick="go('home')">← Back</button>
+</section>
+
+<!-- LETTERS -->
+
+<section class="screen" id="letters">
+
+ <div class="eyebrow">A MESSAGE FROM YOUR BROTHER</div>
+ <h2>Letters From Miru 💌</h2>
+
+ <div class="glass">
+  <div class="envelope" onclick="openLetter()">💌</div>
+  <p>Tap the envelope to open your letter.</p>
+  <div id="letterContent" class="hidden letter" style="display:none;margin-top:25px">
+   Dear Naima,<br><br>
+
+   Happy Birthday! ❤️<br><br>
+
+   I hope your life is always filled with happiness,
+   good health, beautiful opportunities and wonderful memories.<br><br>
+
+   Never stop believing in yourself. Keep smiling,
+   keep dreaming and always remember how special you are.<br><br>
+
+   I may not always have the perfect words,
+   but I genuinely wish the very best for you.<br><br>
+
+   May this new chapter bring you everything
+   beautiful that life has to offer.<br><br>
+
+   Happy Birthday once again!<br><br>
+
+   With lots of love,<br>
+   Your brother,<br>
+   <strong style="color:#ffafd5">Miru ❤️</strong>
+  </div>
+ </div>
+
+ <button class="secondary-btn" onclick="go('home')">← Back</button>
+</section>
+
+<!-- GAMES -->
+
+<section class="screen" id="games">
+
+ <div class="eyebrow">A LITTLE FUN</div>
+ <h2>Birthday Fun Zone 🎮</h2>
+
+ <div class="glass">
+  <h3>Catch the Hearts ❤️</h3>
+  <p>Tap the floating hearts and collect 10 points!</p>
+
+  <h3 id="score">Score: 0</h3>
+
+  <div class="game-area" id="gameArea"></div>
+
+  <button class="main-btn" onclick="startGame()">START GAME</button>
+  <p id="gameResult"></p>
+ </div>
+
+ <div class="glass">
+  <h3>Random Birthday Wish ✨</h3>
+  <p id="randomWish">Tap below to reveal a wish.</p>
+  <button class="secondary-btn" onclick="randomWish()">Reveal Wish</button>
+ </div>
+
+ <button class="secondary-btn" onclick="go('home')">← Back</button>
+</section>
+
+<!-- DREAMLAND -->
+
+<section class="screen" id="dreams">
+
+ <div class="hero-symbol">🌙</div>
+
+ <div class="eyebrow">UNDER A SKY FULL OF POSSIBILITIES</div>
+ <h2>Dreamland</h2>
+
+ <div class="glass">
+  <h3>Your Future Is Bright</h3>
+
+  <p>
+  May your days be filled with opportunities.<br>
+  May your dreams become achievements.<br>
+  May you meet wonderful people.<br>
+  May you always find reasons to smile.<br>
+  May happiness follow you wherever you go.
+  </p>
+
+  <div class="hero-symbol">⭐</div>
+
+  <p class="message">
+   The world is full of beautiful possibilities.
+   Keep shining, Naima.
+  </p>
+ </div>
+
+ <button class="secondary-btn" onclick="go('home')">← Back</button>
+</section>
+
+<!-- CAKE -->
+
+<section class="screen" id="cake">
+
+ <div class="eyebrow">IT'S YOUR SPECIAL DAY</div>
+ <h2>Make A Wish! 🎂</h2>
+
+ <div class="glass">
+  <div class="cake" id="cakeEmoji">🎂</div>
+
+  <p>Close your eyes, make a wish and tap below!</p>
+
+  <button class="main-btn" onclick="blowCandles()">
+   BLOW THE CANDLES ✨
+  </button>
+
+  <h3 id="cakeMessage"></h3>
+
+  <button class="secondary-btn" onclick="celebrate()">
+   LET'S CELEBRATE 🎉
+  </button>
+ </div>
+
+ <button class="secondary-btn" onclick="go('home')">← Back</button>
+</section>
+
+<!-- TREASURE -->
+
+<section class="screen" id="treasure">
+
+ <div class="eyebrow">A SECRET IS WAITING</div>
+ <h2>The Treasure Room 💎</h2>
+
+ <div class="glass">
+  <div class="hero-symbol">🔐</div>
+
+  <p>
+  Explore your birthday world and open all seven gifts.
+  Then return here to unlock your secret surprise.
+  </p>
+
+  <h3 id="treasureProgress">0 / 7</h3>
+
+  <button class="main-btn" onclick="unlockTreasure()">
+   UNLOCK TREASURE
+  </button>
+
+  <div id="treasureMessage" class="message"></div>
+ </div>
+
+ <button class="secondary-btn" onclick="go('home')">← Back</button>
+</section>
+
+<!-- FINAL -->
+
+<section class="screen" id="final">
+
+ <div class="orb one"></div>
+ <div class="orb two"></div>
+
+ <div class="eyebrow">A LITTLE SOMETHING FROM MIRU</div>
+
+ <div class="hero-symbol">🦋</div>
+
+ <h1>For You,<br>Naima.</h1>
+
+ <div class="glass">
+
+  <h2>Happy Birthday! ❤️</h2>
+
+  <p class="letter" style="text-align:center">
+   Some people make life a little brighter
+   just by being themselves.<br><br>
+
+   I hope you always have the courage
+   to chase your dreams, the strength
+   to overcome challenges and the happiness
+   to enjoy every beautiful moment.<br><br>
+
+   Keep growing. Keep smiling.
+   And never forget how much you are appreciated.
+  </p>
+
+  <div class="hero-symbol">🎀</div>
+
+  <h3>With love,</h3>
+  <h2>Miru ❤️</h2>
+
+  <p>Made especially for you — 23.12.2026</p>
+
+ </div>
+
+ <button class="main-btn" onclick="celebrate()">
+ ONE LAST CELEBRATION 🎊
+ </button>
+
+ <button class="secondary-btn" onclick="go('welcome')">
+ REPLAY YOUR JOURNEY ↻
+ </button>
+</section>
+
+<footer>
+ A little universe made with love.<br>
+ Created by Miru for Naima. ❤️
+</footer>
+
+<script>
+
+/* STAR UNIVERSE */
+
+const stars=document.getElementById("stars");
+
+for(let i=0;i<120;i++){
+ const s=document.createElement("div");
+ s.className="star";
+ s.style.left=Math.random()*100+"%";
+ s.style.top=Math.random()*100+"%";
+ s.style.width=(1+Math.random()*3)+"px";
+ s.style.height=s.style.width;
+ s.style.animationDelay=Math.random()*4+"s";
+ stars.appendChild(s);
+}
+
+/* NAVIGATION */
+
+let visits=0;
+
+function go(id){
+ document.querySelectorAll(".screen").forEach(s=>{
+  s.classList.remove("active");
+ });
+ document.getElementById(id).classList.add("active");
+ window.scrollTo(0,0);
+ visits++;
+ document.getElementById("progressBar").style.width=
+ Math.min(visits*8,100)+"%";
+}
+
+/* FLOWERS */
+
+const flowerWishes=[
+ "May happiness find you every single day. 🌸",
+ "May your dreams bloom beautifully. 🌷",
+ "May you always be surrounded by kindness. 🌼",
+ "May your future be full of wonderful surprises. 🌺",
+ "May your smile never lose its brightness. 🌻",
+ "May every new chapter bring something beautiful. 🪻"
+];
+
+function flower(i){
+ document.getElementById("flowerMessage").innerText=
+ flowerWishes[i];
+}
+
+/* GIFTS */
+
+const gifts=[
+ ["🎁","A little happiness"],
+ ["🎀","A special wish"],
+ ["💗","A reminder"],
+ ["🌸","A beautiful future"],
+ ["🦋","Keep shining"],
+ ["⭐","Dream big"],
+ ["💎","The final gift"]
+];
+
+let opened=JSON.parse(localStorage.getItem("naimaGifts")||"[]");
+
+function renderGifts(){
+ const grid=document.getElementById("giftGrid");
+ grid.innerHTML="";
+
+ gifts.forEach((g,i)=>{
+  const b=document.createElement("button");
+  b.className="gift"+(opened.includes(i)?" opened":"");
+  b.innerHTML=opened.includes(i)?"✨":g[0];
+  b.onclick=()=>openGift(i);
+  grid.appendChild(b);
+ });
+
+ document.getElementById("achievement").innerText=
+ opened.length+" / 7 GIFTS DISCOVERED";
+
+ document.getElementById("treasureProgress").innerText=
+ opened.length+" / 7";
+}
+
+function openGift(i){
+ if(!opened.includes(i)){
+  opened.push(i);
+  localStorage.setItem("naimaGifts",JSON.stringify(opened));
+ }
+ renderGifts();
+
+ document.getElementById("giftMessage").innerText=
+ gifts[i][1]+
+ "! May your life be filled with happiness, beautiful memories and endless opportunities. ❤️";
+
+}
+
+/* LETTER */
+
+function openLetter(){
+ document.getElementById("letterContent").style.display="block";
+ document.querySelector(".envelope").innerText="💖";
+}
+
+/* GAME */
+
+let score=0;
+let gameTimer;
+
+function startGame(){
+ score=0;
+ document.getElementById("score").innerText="Score: 0";
+ document.getElementById("gameResult").innerText="Catch the hearts!";
+
+ const area=document.getElementById("gameArea");
+ area.innerHTML="";
+
+ clearInterval(gameTimer);
+
+ gameTimer=setInterval(()=>{
+  if(score>=10){
+   clearInterval(gameTimer);
+   document.getElementById("gameResult").innerText=
+   "You did it! You're amazing! 🎉";
+   return;
+  }
+
+  const h=document.createElement("span");
+  h.className="game-heart";
+  h.innerText="💗";
+  h.style.left=Math.random()*85+"%";
+  h.style.bottom="0";
+
+  h.onclick=()=>{
+   score++;
+   document.getElementById("score").innerText="Score: "+score;
+   h.remove();
+  };
+
+  area.appendChild(h);
+  setTimeout(()=>h.remove(),4000);
+
+ },700);
+
+ setTimeout(()=>{
+  clearInterval(gameTimer);
+  if(score<10){
+   document.getElementById("gameResult").innerText=
+   "Great try! Your score: "+score+" ❤️";
+  }
+ },20000);
+}
+
+/* WISH GENERATOR */
+
+const wishes=[
+ "May every dream you have find its way into reality. ✨",
+ "Wishing you a lifetime of laughter and happiness. 💗",
+ "May your journey be filled with wonderful opportunities. 🌸",
+ "Keep being the wonderful person you are. 🦋",
+ "May this year bring you countless beautiful memories. 🎀",
+ "May you always have reasons to smile. ❤️"
+];
+
+function randomWish(){
+ document.getElementById("randomWish").innerText=
+ wishes[Math.floor(Math.random()*wishes.length)];
+}
+
+/* CAKE */
+
+function blowCandles(){
+ document.getElementById("cakeEmoji").innerText="🍰";
+ document.getElementById("cakeMessage").innerText=
+ "Your wish is on its way! ✨";
+ celebrate();
+}
+
+/* CELEBRATION */
+
+function celebrate(){
+ const area=document.getElementById("confetti");
+ const items=["🎉","🎊","💗","✨","🎀","🦋","🌸"];
+
+ for(let i=0;i<100;i++){
+  const c=document.createElement("div");
+  c.className="confetti-piece";
+  c.innerText=items[Math.floor(Math.random()*items.length)];
+  c.style.left=Math.random()*100+"%";
+  c.style.animationDelay=Math.random()*2+"s";
+  area.appendChild(c);
+  setTimeout(()=>c.remove(),6500);
+ }
+}
+
+/* TREASURE */
+
+function unlockTreasure(){
+ const m=document.getElementById("treasureMessage");
+
+ if(opened.length===7){
+  m.innerText=
+  "🔓 SECRET UNLOCKED! Naima, you're a wonderful person. Never forget how much happiness you deserve. Lots of love from Miru! ❤️";
+  celebrate();
+ }else{
+  m.innerText=
+  "Your treasure is waiting! Discover all seven gifts first. You have opened "+opened.length+" so far. 🎁";
+ }
+}
+
+/* MUSIC */
+
+let musicPlaying=false;
+
+function toggleMusic(){
+ const audio=document.getElementById("music");
+
+ if(musicPlaying){
+  audio.pause();
+  musicPlaying=false;
+  document.getElementById("musicButton").innerText="♫ OFF";
+ }else{
+  alert("Background music isn't installed yet. You can add your chosen audio file in a future update!");
+ }
+}
+
+/* INITIALIZE */
+
+renderGifts();
+
+</script>
+
+</body>
+</html>
